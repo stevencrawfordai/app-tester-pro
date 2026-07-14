@@ -1,0 +1,117 @@
+{
+  "primary": "ac-repair",
+  "secondary": "ac-replacement-estimate",
+  "services": [
+    {
+      "slug": "ac-repair",
+      "name": "AC Repair",
+      "shortName": "AC Repair",
+      "priority": 1,
+      "isEmergency": false,
+      "summary": "Same-window diagnostic and repair for air conditioning systems that are underperforming, short-cycling, or not cooling.",
+      "commonProblems": [
+        "AC is running but not cooling the home",
+        "AC is blowing warm air",
+        "AC turns on and off repeatedly (short cycling)",
+        "AC is making unusual noises",
+        "AC is leaking water or ice is forming on the unit",
+        "Thermostat is unresponsive or inaccurate",
+        "Higher than expected energy bills"
+      ],
+      "faqs": [
+        {
+          "q": "Why is my AC running but not cooling?",
+          "a": "Several issues can cause this, including low refrigerant, a failing compressor, a dirty condenser coil, or an airflow restriction. A licensed technician needs to inspect the system to confirm the exact cause before recommending a fix. [PLACEHOLDER - HVAC contractor to confirm/edit technical wording]"
+        },
+        {
+          "q": "How quickly can a technician arrive?",
+          "a": "[PLACEHOLDER - RESPONSE TIME NOT YET VERIFIED] Response windows depend on current schedule and service area. Submit a request or call to check same-day availability."
+        },
+        {
+          "q": "Should I repair or replace my AC system?",
+          "a": "This depends on the age of the system, the cost of the repair, refrigerant type, and efficiency goals. A technician can provide a recommendation after an on-site or virtual assessment. [PLACEHOLDER - HVAC contractor to confirm/edit]"
+        },
+        {
+          "q": "How much does AC repair usually cost?",
+          "a": "[PLACEHOLDER - PRICING NOT PUBLISHED] Costs vary by diagnosis, parts, and system type. The technician will provide a quote before performing paid work."
+        },
+        {
+          "q": "What information should I provide before an appointment?",
+          "a": "Your address/ZIP code, a description of the problem, the approximate age of your system, and your preferred contact time help the technician prepare."
+        }
+      ]
+    },
+    {
+      "slug": "emergency-ac-service",
+      "name": "Emergency AC Service",
+      "shortName": "Emergency AC",
+      "priority": 2,
+      "isEmergency": true,
+      "summary": "Priority response for AC failures during extreme heat or when a system stops working entirely.",
+      "commonProblems": [
+        "AC has stopped working completely",
+        "No cool air during a heat event",
+        "Burning smell or unusual sounds from the unit",
+        "Water damage from a leaking unit"
+      ],
+      "faqs": [
+        {
+          "q": "Is this a true 24/7 emergency line?",
+          "a": "[PLACEHOLDER - CONFIRM AVAILABILITY WITH CLIENT BEFORE PUBLISHING]"
+        }
+      ]
+    },
+    {
+      "slug": "ac-replacement-estimate",
+      "name": "AC Replacement Estimate",
+      "shortName": "AC Replacement",
+      "priority": 3,
+      "isEmergency": false,
+      "summary": "On-site or virtual estimate for replacing an aging or failing air conditioning system.",
+      "commonProblems": [
+        "System is older than 12-15 years",
+        "Repair costs are approaching replacement cost",
+        "Frequent repairs on the same unit",
+        "Interest in higher-efficiency equipment"
+      ],
+      "faqs": [
+        {
+          "q": "Can I request an AC replacement estimate?",
+          "a": "Yes. Submit the request form or call, and a technician will follow up to schedule an on-site assessment."
+        },
+        {
+          "q": "Does financing exist for replacement systems?",
+          "a": "[PLACEHOLDER - FINANCING OPTIONS NOT YET CONFIRMED. Do not publish specific financing claims until verified with client.]"
+        }
+      ]
+    },
+    {
+      "slug": "heat-pump-installation",
+      "name": "Heat Pump Installation",
+      "shortName": "Heat Pump Install",
+      "priority": 4,
+      "isEmergency": false,
+      "summary": "Installation of heat pump systems for combined heating and cooling.",
+      "commonProblems": [
+        "Interested in electrifying heating and cooling",
+        "Replacing an aging furnace/AC combo",
+        "Interested in rebates for heat pump upgrades [PLACEHOLDER - verify current rebate programs]"
+      ],
+      "faqs": []
+    },
+    {
+      "slug": "hvac-maintenance",
+      "name": "HVAC Maintenance",
+      "shortName": "Maintenance",
+      "priority": 5,
+      "isEmergency": false,
+      "summary": "Seasonal maintenance and tune-ups to extend system life and maintain efficiency.",
+      "commonProblems": [
+        "Annual tune-up before summer",
+        "System hasn't been serviced in over a year",
+        "Interested in a maintenance plan"
+      ],
+      "faqs": []
+    }
+  ]
+}

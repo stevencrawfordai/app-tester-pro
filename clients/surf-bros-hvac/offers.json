@@ -1,0 +1,20 @@
+{
+  "primaryOffer": {
+    "headline": "Fast, Reliable AC Repair in San Diego County",
+    "subheadline": "Request service online or call now — a technician will follow up to confirm your appointment.",
+    "cta": "Request AC Repair",
+    "secondaryCta": "Call Now",
+    "trustPoints": [
+      "[PLACEHOLDER - licensed & insured, pending license verification]",
+      "[PLACEHOLDER - locally owned, San Diego County]",
+      "[PLACEHOLDER - upfront pricing before work begins, pending client confirmation]"
+    ]
+  },
+  "leadMagnet": {
+    "type": "none",
+    "note": "[ASSUMPTION] No discount/coupon offer is published until pricing and margin are confirmed with the client. A future offer (e.g. '$25 off diagnostic') can be added here once approved."
+  },
+  "guarantees": {
+    "note": "[PLACEHOLDER] No guarantees, warranties, or satisfaction claims are published until legally reviewed and confirmed by the client. Do not invent guarantee language."
+  }
+}

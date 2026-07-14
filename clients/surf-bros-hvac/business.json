@@ -1,0 +1,40 @@
+{
+  "slug": "surf-bros-hvac",
+  "legalName": "Surf Bros HVAC, Inc.",
+  "displayName": "Surf Bros HVAC",
+  "tagline": "San Diego County AC Repair & Replacement",
+  "phone": "(555) 010-0100",
+  "trackingPhone": "(555) 010-0199",
+  "email": "office@surfbroshvac.example",
+  "websiteDomain": "www.surfbroshvac.example",
+  "licenseNumber": "PENDING-VERIFICATION",
+  "yearsInBusiness": "PENDING-VERIFICATION",
+  "unverifiedFieldsNote": "PLACEHOLDER DATA — legalName, phone, trackingPhone, email, websiteDomain, licenseNumber, yearsInBusiness, hours, and address are all placeholders pending client onboarding. Do not launch live campaigns until every field in this file is confirmed with Surf Bros HVAC and cross-checked against docs/sop/client-onboarding-checklist.md.",
+  "hours": {
+    "monday": "7:00 AM - 7:00 PM",
+    "tuesday": "7:00 AM - 7:00 PM",
+    "wednesday": "7:00 AM - 7:00 PM",
+    "thursday": "7:00 AM - 7:00 PM",
+    "friday": "7:00 AM - 7:00 PM",
+    "saturday": "8:00 AM - 4:00 PM",
+    "sunday": "Emergency service only (pending client confirmation)",
+    "note": "Hours not yet verified with client. Do not publish live until confirmed."
+  },
+  "address": {
+    "street": "PENDING-VERIFICATION",
+    "city": "San Diego",
+    "state": "CA",
+    "zip": "PENDING-VERIFICATION",
+    "note": "Service-area business; street address may be intentionally omitted from public pages per client preference."
+  },
+  "agency": {
+    "name": "AI Knights",
+    "email": "info@aiknights.work",
+    "phone": "(442) 375-8487"
+  },
+  "notificationRecipients": {
+    "emails": ["owner@surfbroshvac.example"],
+    "smsNumbers": ["+18585550100"],
+    "note": "[PLACEHOLDER - replace with client dispatcher contact during onboarding]"
+  }
+}

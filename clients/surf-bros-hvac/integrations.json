@@ -1,0 +1,32 @@
+{
+  "analytics": {
+    "ga4MeasurementId": "[PLACEHOLDER-G-XXXXXXX]",
+    "gtmContainerId": "[PLACEHOLDER-GTM-XXXXXXX]"
+  },
+  "googleAds": {
+    "conversionId": "[PLACEHOLDER-AW-XXXXXXXXX]",
+    "leadConversionLabel": "[PLACEHOLDER]",
+    "callConversionLabel": "[PLACEHOLDER]"
+  },
+  "callTracking": {
+    "provider": "callrail",
+    "trackingNumber": "[PLACEHOLDER-CALL-TRACKING-NUMBER]",
+    "note": "[ASSUMPTION] CallRail chosen as default call-tracking provider recommendation; Twilio adapter also implemented as an equivalent alternative. No account has been created yet."
+  },
+  "sms": {
+    "provider": "twilio",
+    "missedCallTextBackEnabled": true
+  },
+  "email": {
+    "provider": "sendgrid",
+    "fromAddress": "info@aiknights.work"
+  },
+  "calendar": {
+    "provider": "google-calendar",
+    "calendarId": "[PLACEHOLDER]"
+  },
+  "crm": {
+    "provider": "firebase-native-pipeline",
+    "note": "[ASSUMPTION] No external CRM selected yet. Using the internal Firestore lead pipeline (see lib/firebase) as the system of record for the pilot. Can be swapped for HubSpot/other CRM later via lib/integrations adapter pattern."
+  }
+}

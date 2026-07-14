@@ -1,0 +1,11 @@
+{
+  "logoUrl": "/clients/surf-bros-hvac/logo-placeholder.svg",
+  "colors": {
+    "primary": "#0f5ea8",
+    "primaryDark": "#0a3d70",
+    "primaryLight": "#e8f1fa",
+    "accent": "#f2a71b"
+  },
+  "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+  "note": "[PLACEHOLDER DESIGN SYSTEM] Real logo, brand colors, and fonts pending client brand assets. Colors above are a temporary AI Knights default palette, not verified Surf Bros HVAC brand colors."
+}

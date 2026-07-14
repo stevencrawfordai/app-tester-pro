@@ -1,0 +1,32 @@
+{
+  "region": "San Diego County",
+  "state": "CA",
+  "launchZipCodes": [
+    { "zip": "92101", "city": "San Diego", "neighborhood": "Downtown" },
+    { "zip": "92103", "city": "San Diego", "neighborhood": "Hillcrest / Mission Hills" },
+    { "zip": "92104", "city": "San Diego", "neighborhood": "North Park" },
+    { "zip": "92105", "city": "San Diego", "neighborhood": "City Heights" },
+    { "zip": "92109", "city": "San Diego", "neighborhood": "Pacific Beach" },
+    { "zip": "92110", "city": "San Diego", "neighborhood": "Old Town / Bay Park" },
+    { "zip": "92111", "city": "San Diego", "neighborhood": "Linda Vista / Serra Mesa" },
+    { "zip": "92115", "city": "San Diego", "neighborhood": "College Area" },
+    { "zip": "92116", "city": "San Diego", "neighborhood": "Normal Heights / Kensington" },
+    { "zip": "92117", "city": "San Diego", "neighborhood": "Clairemont" },
+    { "zip": "92120", "city": "San Diego", "neighborhood": "Del Cerro / Grantville" },
+    { "zip": "92123", "city": "San Diego", "neighborhood": "Serra Mesa / Kearny Mesa" },
+    { "zip": "92037", "city": "La Jolla", "neighborhood": "" },
+    { "zip": "92122", "city": "San Diego", "neighborhood": "University City" },
+    { "zip": "92124", "city": "San Diego", "neighborhood": "Tierrasanta" }
+  ],
+  "expansionCities": [
+    "Chula Vista",
+    "El Cajon",
+    "La Mesa",
+    "Escondido",
+    "Oceanside",
+    "Poway",
+    "Santee",
+    "Carlsbad"
+  ],
+  "note": "[ASSUMPTION] Launch ZIP set chosen as a manageable, contiguous, higher-income coastal/central San Diego cluster suitable for a single-service pilot. Replace with client-confirmed service area before launch — verify against actual technician dispatch range and existing job history if available."
+}
