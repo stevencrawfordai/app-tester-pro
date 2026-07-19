@@ -1,0 +1,19 @@
+# Demo Fence Co
+
+> Fencing contractor serving San Diego County, CA: wood, vinyl, and chain
+> link fencing, gate installation, and fence repair. Free quotes.
+
+## Business Info
+- Phone: (619) 555-1234
+- Hours: Mon-Fri 7am-6pm, Sat 8am-2pm
+- Service area: San Diego County, CA
+
+## Services
+- Wood Fencing
+- Vinyl Fencing
+- Chain Link
+- Gate Installation
+- Fence Repair
+
+## Contact
+Use the contact form or chat assistant at https://demo-fence-co.flowerpotai.cloud/ to request a free quote.

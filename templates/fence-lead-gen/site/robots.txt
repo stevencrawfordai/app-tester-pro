@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://demo-fence-co.flowerpotai.cloud/sitemap.xml

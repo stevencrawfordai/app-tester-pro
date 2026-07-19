@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flower Pot AI — Dashboard</title>
+<!--
+  Client dashboard (ARCHITECTURE.md block 9). Single HTML/CSS/JS file, no
+  framework, no build step, per CLAUDE.md stack conventions. Talks only to
+  the backend hub — never touches Firestore directly.
+
+  Firebase Auth (block 10) gates this page. Until FIREBASE_CONFIG below is
+  filled in with a real project config, the page runs in debug mode: it
+  prompts for a client_id and sends X-Debug-Client-Id instead of a Bearer
+  token, matching the backend's own local/test auth bypass (app/deps.py).
+-->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<style>
+  :root {
+    --stage-new: #2563eb;
+    --stage-contacted: #7c3aed;
+    --stage-quoted: #d97706;
+    --stage-won: #16a34a;
+    --stage-lost: #6b7280;
+    --bg: #f4f5f7;
+    --card-bg: #ffffff;
+    --border: #e2e4e9;
+    --text: #1f2430;
+    --text-muted: #6b7280;
+    --urgent: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { font-size: 18px; margin: 0; }
+  header .business-name { font-weight: 600; }
+  #signInBtn, #signOutBtn {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  main { padding: 20px; }
+  #authGate {
+    max-width: 420px;
+    margin: 80px auto;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+  }
+  #authGate input {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  #authGate button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: var(--stage-new);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .column {
+    background: #eceef2;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 200px;
+  }
+  .column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 10px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .column-header .count {
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-weight: 500;
+  }
+  .column[data-stage="new"] .column-header { color: var(--stage-new); }
+  .column[data-stage="contacted"] .column-header { color: var(--stage-contacted); }
+  .column[data-stage="quoted"] .column-header { color: var(--stage-quoted); }
+  .column[data-stage="won"] .column-header { color: var(--stage-won); }
+  .column[data-stage="lost"] .column-header { color: var(--stage-lost); }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card.dragging { opacity: 0.4; }
+  .card .name { font-weight: 600; font-size: 14px; }
+  .card .urgent-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    background: var(--urgent);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .card .meta { font-size: 12px; color: var(--text-muted); margin: 4px 0; }
+  .card .message {
+    font-size: 12px;
+    color: var(--text);
+    margin: 6px 0;
+    max-height: 3.6em;
+    overflow: hidden;
+  }
+  .card select.stage-select {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 12px;
+    padding: 3px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .column.drag-over { outline: 2px dashed rgba(0,0,0,0.2); }
+  #emptyState, #errorState {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 60px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Flower Pot AI — <span class="business-name" id="businessName">Dashboard</span></h1>
+  <div>
+    <button id="signOutBtn" class="hidden">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <div id="authGate">
+    <h2>Sign in</h2>
+    <p id="authModeLabel" style="color:#6b7280;font-size:13px;"></p>
+
+    <div id="firebaseSignIn" class="hidden">
+      <input id="emailInput" type="email" placeholder="you@example.com" />
+      <input id="passwordInput" type="password" placeholder="Password" />
+      <button id="signInBtn">Sign in</button>
+    </div>
+
+    <div id="debugSignIn" class="hidden">
+      <input id="debugClientId" type="text" placeholder="client_id (e.g. demo-fence-co)" value="demo-fence-co" />
+      <button id="debugSignInBtn">Enter dashboard (debug mode)</button>
+    </div>
+  </div>
+
+  <div id="board" class="board hidden"></div>
+  <div id="emptyState" class="hidden">No leads yet.</div>
+  <div id="errorState" class="hidden"></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Configuration -------------------------------------------------
+  const BACKEND_BASE_URL = window.FLOWERPOT_BACKEND_URL || "http://localhost:8099";
+
+  // Fill in with the real Firebase project config once available. Until
+  // then apiKey stays a placeholder and the page runs in debug mode.
+  const FIREBASE_CONFIG = {
+    apiKey: "REPLACE_WITH_FIREBASE_API_KEY",
+    authDomain: "REPLACE_WITH_PROJECT.firebaseapp.com",
+    projectId: "REPLACE_WITH_PROJECT_ID",
+  };
+
+  const STAGES = [
+    { id: "new", label: "New" },
+    { id: "contacted", label: "Contacted" },
+    { id: "quoted", label: "Quoted" },
+    { id: "won", label: "Won" },
+    { id: "lost", label: "Lost" },
+  ];
+
+  const debugMode = FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH");
+
+  let authToken = null;   // Firebase ID token, real mode
+  let clientId = null;    // resolved either from token claims or debug input
+
+  // ---- Auth ------------------------------------------------------------
+  const authGate = document.getElementById("authGate");
+  const board = document.getElementById("board");
+  const signOutBtn = document.getElementById("signOutBtn");
+  const businessNameEl = document.getElementById("businessName");
+  const authModeLabel = document.getElementById("authModeLabel");
+
+  if (debugMode) {
+    authModeLabel.textContent =
+      "Firebase not configured yet — running in debug mode (matches backend's X-Debug-Client-Id bypass).";
+    document.getElementById("debugSignIn").classList.remove("hidden");
+    document.getElementById("debugSignInBtn").addEventListener("click", () => {
+      const id = document.getElementById("debugClientId").value.trim();
+      if (!id) return;
+      clientId = id;
+      enterDashboard();
+    });
+  } else {
+    authModeLabel.textContent = "Sign in with your Flower Pot AI account.";
+    document.getElementById("firebaseSignIn").classList.remove("hidden");
+    firebase.initializeApp(FIREBASE_CONFIG);
+
+    document.getElementById("signInBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailInput").value;
+      const password = document.getElementById("passwordInput").value;
+      try {
+        const cred = await firebase.auth().signInWithEmailAndPassword(email, password);
+        const tokenResult = await cred.user.getIdTokenResult();
+        authToken = tokenResult.token;
+        clientId = tokenResult.claims.client_id;
+        if (!clientId) {
+          showError("Your account has no client_id claim yet — contact support.");
+          return;
+        }
+        enterDashboard();
+      } catch (err) {
+        showError("Sign-in failed: " + err.message);
+      }
+    });
+
+    signOutBtn.addEventListener("click", () => firebase.auth().signOut().then(() => location.reload()));
+  }
+
+  function authHeaders() {
+    if (debugMode) return { "X-Debug-Client-Id": clientId };
+    return { "Authorization": "Bearer " + authToken };
+  }
+
+  function enterDashboard() {
+    authGate.classList.add("hidden");
+    board.classList.remove("hidden");
+    if (!debugMode) signOutBtn.classList.remove("hidden");
+    businessNameEl.textContent = clientId;
+    loadLeads();
+  }
+
+  function showError(message) {
+    const el = document.getElementById("errorState");
+    el.textContent = message;
+    el.classList.remove("hidden");
+  }
+
+  // ---- Board rendering ---------------------------------------------
+  function buildBoardSkeleton() {
+    board.innerHTML = "";
+    STAGES.forEach((stage) => {
+      const col = document.createElement("div");
+      col.className = "column";
+      col.dataset.stage = stage.id;
+      col.innerHTML =
+        '<div class="column-header"><span>' + stage.label + '</span><span class="count">0</span></div>';
+      col.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        col.classList.add("drag-over");
+      });
+      col.addEventListener("dragleave", () => col.classList.remove("drag-over"));
+      col.addEventListener("drop", (e) => {
+        e.preventDefault();
+        col.classList.remove("drag-over");
+        const leadId = e.dataTransfer.getData("text/lead-id");
+        if (leadId) moveLead(leadId, stage.id);
+      });
+      board.appendChild(col);
+    });
+  }
+
+  function renderLeads(leads) {
+    buildBoardSkeleton();
+    document.getElementById("emptyState").classList.toggle("hidden", leads.length > 0);
+
+    STAGES.forEach((stage) => {
+      const col = board.querySelector('.column[data-stage="' + stage.id + '"]');
+      const stageLeads = leads
+        .filter((l) => l.pipeline_stage === stage.id)
+        .sort((a, b) => {
+          if (stage.id === "new") {
+            if (a.urgency !== b.urgency) return a.urgency === "urgent" ? -1 : 1;
+          }
+          return new Date(b.stage_updated_at) - new Date(a.stage_updated_at);
+        });
+
+      col.querySelector(".count").textContent = stageLeads.length;
+      stageLeads.forEach((lead) => col.appendChild(renderCard(lead)));
+    });
+  }
+
+  function renderCard(lead) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.draggable = true;
+    card.dataset.leadId = lead.id;
+
+    card.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/lead-id", lead.id);
+      card.classList.add("dragging");
+    });
+    card.addEventListener("dragend", () => card.classList.remove("dragging"));
+
+    const urgentBadge = lead.urgency === "urgent" ? '<span class="urgent-badge">URGENT</span>' : "";
+    const contact = [lead.phone, lead.email].filter(Boolean).join(" · ");
+
+    card.innerHTML =
+      '<div class="name">' + escapeHtml(lead.name) + urgentBadge + "</div>" +
+      '<div class="meta">' + escapeHtml(contact || "no contact info") + "</div>" +
+      '<div class="message">' + escapeHtml(lead.message) + "</div>" +
+      '<div class="meta">' + new Date(lead.created_at).toLocaleString() + "</div>";
+
+    const select = document.createElement("select");
+    select.className = "stage-select";
+    STAGES.forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s.id;
+      opt.textContent = "Move to: " + s.label;
+      opt.selected = s.id === lead.pipeline_stage;
+      select.appendChild(opt);
+    });
+    select.addEventListener("change", () => moveLead(lead.id, select.value));
+    card.appendChild(select);
+
+    return card;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str == null ? "" : str;
+    return div.innerHTML;
+  }
+
+  // ---- API calls -----------------------------------------------------
+  async function loadLeads() {
+    try {
+      const resp = await fetch(BACKEND_BASE_URL + "/businesses/" + encodeURIComponent(clientId) + "/leads", {
+        headers: authHeaders(),
+      });
+      if (!resp.ok) {
+        showError("Could not load leads (HTTP " + resp.status + ")");
+        return;
+      }
+      const leads = await resp.json();
+      renderLeads(leads);
+    } catch (err) {
+      showError("Could not reach the backend: " + err.message);
+    }
+  }
+
+  async function moveLead(leadId, newStage) {
+    try {
+      const resp = await fetch(
+        BACKEND_BASE_URL + "/businesses/" + encodeURIComponent(clientId) + "/leads/" + encodeURIComponent(leadId) + "/stage",
+        {
+          method: "PATCH",
+          headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+          body: JSON.stringify({ pipeline_stage: newStage }),
+        }
+      );
+      if (!resp.ok) {
+        showError("Could not move lead (HTTP " + resp.status + ")");
+        return;
+      }
+      loadLeads();
+    } catch (err) {
+      showError("Could not reach the backend: " + err.message);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo Fence Co — Fencing in San Diego County, CA</title>
+<meta name="description" content="Demo Fence Co installs and repairs wood, vinyl, chain link fencing and gates across San Diego County, CA. Free quotes." />
+<link rel="canonical" href="https://demo-fence-co.flowerpotai.cloud/" />
+<!--
+  Fence Co lead-gen template (ARCHITECTURE.md block 1). Single HTML/CSS/JS
+  file, no framework, no build step. Config below matches
+  templates/fence-lead-gen/config.example.json field-for-field; the
+  provisioning script (not yet built — see PROGRESS.md) is what will
+  eventually stamp a real client's values into this same spot.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Demo Fence Co",
+  "telephone": "+16195551234",
+  "areaServed": "San Diego County, CA",
+  "openingHours": "Mo-Fr 07:00-18:00, Sa 08:00-14:00",
+  "priceRange": "$$",
+  "url": "https://demo-fence-co.flowerpotai.cloud/"
+}
+</script>
+<style>
+  :root {
+    --brand: #3B5323;
+    --brand-dark: #2b3d19;
+    --text: #1f2430;
+    --text-muted: #5b6270;
+    --bg: #ffffff;
+    --bg-alt: #f6f7f4;
+    --border: #e4e6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { color: var(--brand); }
+  header.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 6vw;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+  .logo { font-weight: 700; font-size: 20px; color: var(--brand); }
+  nav a {
+    margin-left: 22px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .call-btn {
+    background: var(--brand);
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-left: 22px;
+  }
+  .hero {
+    padding: 80px 6vw;
+    background: var(--bg-alt);
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 16px; }
+  .hero p { color: var(--text-muted); max-width: 560px; margin: 0 auto 28px; font-size: 16px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--brand);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .cta-btn:hover { background: var(--brand-dark); }
+  section { padding: 64px 6vw; max-width: 1100px; margin: 0 auto; }
+  section h2 { font-size: 28px; margin-bottom: 8px; }
+  section .section-sub { color: var(--text-muted); margin-bottom: 32px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    background: var(--bg);
+  }
+  .service-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--brand); }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+  .faq-item p { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .contact-info p { color: var(--text-muted); }
+  form#leadForm {
+    display: grid;
+    gap: 12px;
+  }
+  form#leadForm input, form#leadForm textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  form#leadForm textarea { min-height: 100px; resize: vertical; }
+  #formStatus { font-size: 14px; margin-top: 4px; }
+  #formStatus.success { color: #16a34a; }
+  #formStatus.error { color: #dc2626; }
+  footer {
+    padding: 32px 6vw;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* Chat widget */
+  #chatToggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    z-index: 20;
+  }
+  #chatPanel {
+    position: fixed;
+    bottom: 82px;
+    right: 20px;
+    width: min(340px, 90vw);
+    height: 440px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 20;
+  }
+  #chatPanel.hidden { display: none; }
+  #chatHeader {
+    background: var(--brand);
+    color: white;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  #chatMessages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .chat-msg { margin-bottom: 10px; max-width: 85%; padding: 8px 10px; border-radius: 8px; }
+  .chat-msg.user { background: var(--bg-alt); margin-left: auto; }
+  .chat-msg.assistant { background: #eef2ea; }
+  #chatInputRow { display: flex; border-top: 1px solid var(--border); }
+  #chatInput {
+    flex: 1;
+    border: none;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  #chatSend {
+    border: none;
+    background: var(--brand);
+    color: white;
+    padding: 0 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">Demo Fence Co</div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a class="call-btn" href="tel:+16195551234">(619) 555-1234</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Fencing done right, San Diego County</h1>
+  <p>Wood, vinyl, chain link fencing, gates, and repairs — free quotes, licensed and insured, serving San Diego County, CA.</p>
+  <a class="cta-btn" href="#contact">Get a Free Quote</a>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <p class="section-sub">Mon-Fri 7am-6pm, Sat 8am-2pm</p>
+  <div class="services-grid" id="servicesGrid"><!-- populated by JS from config --></div>
+</section>
+
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>How much does a new fence cost?</h3>
+    <p>It depends on material, length, and terrain — request a free quote and we'll give you a firm number, not a guess.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do you repair existing fences, or only install new ones?</h3>
+    <p>Both. Storm damage, rot, leaning posts, broken gates — send us a photo through the chat and we'll tell you what's involved.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What areas do you serve?</h3>
+    <p>San Diego County, CA. Not sure if you're in range? Ask the chat assistant or call us directly.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Is the estimate free?</h3>
+    <p>Yes — quotes are free with no obligation.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Get a Free Quote</h2>
+  <p class="section-sub">Tell us about your project and we'll get back to you.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p><strong>Phone:</strong> <a href="tel:+16195551234">(619) 555-1234</a></p>
+      <p><strong>Hours:</strong> Mon-Fri 7am-6pm, Sat 8am-2pm</p>
+      <p><strong>Service area:</strong> San Diego County, CA</p>
+    </div>
+    <form id="leadForm">
+      <input type="text" name="name" placeholder="Your name" required />
+      <input type="tel" name="phone" placeholder="Phone number" />
+      <input type="email" name="email" placeholder="Email (optional)" />
+      <textarea name="message" placeholder="Tell us about your fence project" required></textarea>
+      <button type="submit" class="cta-btn">Request Free Quote</button>
+      <div id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Demo Fence Co. Licensed and insured. Powered by Flower Pot AI.
+</footer>
+
+<button id="chatToggle" aria-label="Open chat">💬 Ask us anything</button>
+<div id="chatPanel" class="hidden">
+  <div id="chatHeader">Demo Fence Co Assistant</div>
+  <div id="chatMessages"></div>
+  <div id="chatInputRow">
+    <input id="chatInput" type="text" placeholder="Ask about services, pricing, hours..." />
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Client config (provisioning script stamps these in per-client) --
+  const CLIENT_CONFIG = {
+    schema_version: "1.0",
+    client_id: "demo-fence-co",
+    business_name: "Demo Fence Co",
+    phone: "6195551234",
+    phone_display: "(619) 555-1234",
+    service_area: "San Diego County, CA",
+    brand_color_primary: "#3B5323",
+    hours: "Mon-Fri 7am-6pm, Sat 8am-2pm",
+    services: ["Wood Fencing", "Vinyl Fencing", "Chain Link", "Gate Installation", "Fence Repair"],
+  };
+
+  const BACKEND_BASE_URL = window.FLOWERPOT_BACKEND_URL || "http://localhost:8099";
+  const CLIENT_ID = CLIENT_CONFIG.client_id;
+
+  // ---- Render services from config -------------------------------------
+  const grid = document.getElementById("servicesGrid");
+  CLIENT_CONFIG.services.forEach((service) => {
+    const card = document.createElement("div");
+    card.className = "service-card";
+    card.innerHTML = "<h3>" + service + "</h3><p>Ask us for a free quote on " + service.toLowerCase() + ".</p>";
+    grid.appendChild(card);
+  });
+
+  // ---- Contact / quote form -> POST /businesses/{client_id}/leads ------
+  const form = document.getElementById("leadForm");
+  const formStatus = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    formStatus.textContent = "Sending...";
+    formStatus.className = "";
+
+    const data = new FormData(form);
+    const payload = {
+      name: data.get("name"),
+      phone: data.get("phone") || null,
+      email: data.get("email") || null,
+      message: data.get("message"),
+      source: "form",
+    };
+
+    try {
+      const resp = await fetch(BACKEND_BASE_URL + "/businesses/" + CLIENT_ID + "/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      formStatus.textContent = "Thanks! We got your request and will be in touch shortly.";
+      formStatus.className = "success";
+      form.reset();
+    } catch (err) {
+      formStatus.textContent = "Something went wrong sending your request — please call us at " + CLIENT_CONFIG.phone_display + ".";
+      formStatus.className = "error";
+    }
+  });
+
+  // ---- Chat widget -> POST /businesses/{client_id}/chat -----------------
+  const chatToggle = document.getElementById("chatToggle");
+  const chatPanel = document.getElementById("chatPanel");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatInput = document.getElementById("chatInput");
+  const chatSend = document.getElementById("chatSend");
+  const sessionId = "sess-" + Math.random().toString(36).slice(2) + "-" + Date.now();
+
+  chatToggle.addEventListener("click", () => {
+    chatPanel.classList.toggle("hidden");
+    if (!chatPanel.classList.contains("hidden") && chatMessages.children.length === 0) {
+      appendChatMessage("assistant", "Hi! Ask me about our fencing services, pricing, hours, or service area.");
+    }
+  });
+
+  function appendChatMessage(role, text) {
+    const div = document.createElement("div");
+    div.className = "chat-msg " + role;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function sendChatMessage() {
+    const message = chatInput.value.trim();
+    if (!message) return;
+    appendChatMessage("user", message);
+    chatInput.value = "";
+    chatInput.disabled = true;
+
+    try {
+      const resp = await fetch(BACKEND_BASE_URL + "/businesses/" + CLIENT_ID + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, message }),
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const body = await resp.json();
+      appendChatMessage("assistant", body.reply);
+    } catch (err) {
+      appendChatMessage("assistant", "Sorry, I'm having trouble right now — please call us at " + CLIENT_CONFIG.phone_display + ".");
+    } finally {
+      chatInput.disabled = false;
+      chatInput.focus();
+    }
+  }
+
+  chatSend.addEventListener("click", sendChatMessage);
+  chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") sendChatMessage();
+  });
+})();
+</script>
+</body>
+</html>

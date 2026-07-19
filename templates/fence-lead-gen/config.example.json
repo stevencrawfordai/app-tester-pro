@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "client_id": "demo-fence-co",
+  "business_name": "Demo Fence Co",
+  "phone": "6195551234",
+  "phone_display": "(619) 555-1234",
+  "service_area": "San Diego County, CA",
+  "brand_color_primary": "#3B5323",
+  "logo_url": "",
+  "owner_email": "demo@example.com",
+  "hours": "Mon-Fri 7am-6pm, Sat 8am-2pm",
+  "services": ["Wood Fencing", "Vinyl Fencing", "Chain Link", "Gate Installation", "Fence Repair"]
+}

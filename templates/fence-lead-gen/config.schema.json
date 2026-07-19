@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "vertical": "fence-lead-gen",
+  "fields": {
+    "client_id": { "type": "string", "required": true, "note": "auto-generated, e.g. fence-acme-8821" },
+    "business_name": { "type": "string", "required": true },
+    "phone": { "type": "string", "required": true },
+    "phone_display": { "type": "string", "required": true, "note": "formatted for display, e.g. (619) 555-1234" },
+    "service_area": { "type": "string", "required": true },
+    "brand_color_primary": { "type": "string", "required": true, "note": "hex color code" },
+    "logo_url": { "type": "string", "required": false },
+    "owner_email": { "type": "string", "required": true },
+    "hours": { "type": "string", "required": true },
+    "services": { "type": "array", "items": "string", "required": true }
+  }
+}
